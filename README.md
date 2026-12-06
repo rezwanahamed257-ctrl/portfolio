@@ -1,51 +1,46 @@
 # Portfolio
 
-My personal portfolio site, plus the small Express API that handles its contact form — so messages reach my inbox without exposing the address to scrapers.
+My single-page portfolio for video editing work — selected reels, client reviews, services and a contact form that emails me directly.
 
-## Features
+Live site: **https://rezwanahamed257-ctrl.github.io/portfolio/**
 
-- Single-page portfolio (`index.html`): about, work, contact
-- Contact form backed by a `POST /contact` endpoint
-- CORS locked to the front-end origin via `FRONTEND_URL`
-- Email delivered with Nodemailer through a Gmail app password
-- Jest + Supertest test suite
-- All configuration through environment variables — no secrets in the repo
+## What's in it
+
+- **Hero** with a playable showreel and quick stats
+- **Selected work** — a grid of projects that opens each video in a lightbox
+- **Client reviews** — a testimonial slider
+- **Services** and an about section
+- **Contact form** — sends straight to my inbox through EmailJS, so the site needs no server
+- Responsive layout, custom cursor and scroll animations, all in one file
 
 ## Stack
 
-`HTML` `CSS` `JavaScript` `Node.js` `Express` `Nodemailer` `Jest`
+`HTML` `CSS` `JavaScript` `EmailJS`
 
-## Getting started
+The whole site is `index.html` — no build step, no framework. It deploys as-is to any static host.
 
-```bash
-git clone https://github.com/rezwanahamed257-ctrl/portfolio.git
-cd portfolio
-npm install
-cp .env.example .env    # then fill in your own values
-npm run dev             # http://localhost:3000
-```
-
-### Environment variables
-
-| Variable | What it is |
-| --- | --- |
-| `EMAIL_USER` | Gmail address that sends the mail |
-| `EMAIL_PASS` | 16-character Gmail app password (not your account password) |
-| `EMAIL_TO` | Inbox that receives contact messages |
-| `FRONTEND_URL` | Allowed origin for CORS |
-| `PORT` | Server port, default `3000` |
-
-## Testing
+## Running it locally
 
 ```bash
-npm test
+# either just open the file
+dotfiles: open index.html
+
+# or serve it (needed for the YouTube embeds to behave on some browsers)
+npx serve .
 ```
 
-## Project layout
+## Contact form setup
 
+The EmailJS IDs are set near the bottom of `index.html`:
+
+```js
+emailjs.init("YOUR_PUBLIC_KEY");
+const EMAILJS_SERVICE_ID  = "YOUR_SERVICE_ID";
+const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
 ```
-index.html      the site
-server.js       Express API and contact route
-__tests__/      Jest + Supertest tests
-.env.example    required environment variables
-```
+
+EmailJS keys are public by design, but it's still worth restricting allowed origins in the EmailJS dashboard so nobody else can send mail through the account.
+
+## Note on `server.js`
+
+The repo also contains an earlier Express + Nodemailer version of the contact endpoint (`server.js`, `package.json`, `__tests__/`). The live site no longer uses it — the form talks to EmailJS directly. It's kept for reference; everything it needs (SMTP details, allowed origin, port) is described in `.env.example`.
